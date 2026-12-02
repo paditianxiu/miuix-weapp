@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { MiuixIconName } from '../../components/miuix-icon/symbols'
+import type { MiuixIconName } from '../../miuix/icon/symbols'
 import { computed, ref } from 'wevu'
-import { iconAliasNames, iconGlyphs } from '../../components/miuix-icon/symbols'
+import { iconAliasNames, iconGlyphs } from '../../miuix/icon/symbols'
 
 interface GalleryIcon {
   name: MiuixIconName
@@ -101,7 +101,7 @@ definePageJson({
 </template>
 
 <style>
-@import '../../components/miuix-icon/symbols.css';
+@import '../../miuix/icon/symbols.css';
 
 .icon-gallery {
   box-sizing: border-box;

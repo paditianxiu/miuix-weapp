@@ -8,7 +8,7 @@
 
 ```vue
 <script setup lang="ts">
-import MiuixIcon from '@/components/miuix-icon/index.vue'
+import MiuixIcon from '@/miuix/icon/index.vue'
 </script>
 
 <template>
@@ -21,7 +21,7 @@ import MiuixIcon from '@/components/miuix-icon/index.vue'
 
 | 属性 | 行为 |
 | --- | --- |
-| `name` | 内置图标名，类型 `MiuixIconName` 定义于 `src/components/miuix-icon/symbols.ts`。空值和未知名称会留空。 |
+| `name` | 内置图标名，类型 `MiuixIconName` 定义于 `src/miuix/icon/symbols.ts`。空值和未知名称会留空。 |
 | `src` | 图片路径，优先于 `name`，按比例放入图标区域并保留原色。 |
 | `size` | 图标区域的宽高，默认 `24`（px）。数字按 `px` 处理，字符串可指定单位，如 `"48rpx"`。 |
 | `tint` | 仅用于内置图标。省略时继承父级文字颜色，传入 CSS 颜色可覆盖，传入 `null` 使用图标原色。 |
@@ -41,7 +41,7 @@ py scripts/generate-icon-font.py 'C:\Code\android\miuix'
 
 ```vue
 <script setup lang="ts">
-import MiuixButton from '@/components/miuix-button/index.vue'
+import MiuixButton from '@/miuix/button/index.vue'
 </script>
 
 <template>
@@ -68,8 +68,8 @@ import MiuixButton from '@/components/miuix-button/index.vue'
 
 ```vue
 <script setup lang="ts">
-import MiuixIcon from '@/components/miuix-icon/index.vue'
-import MiuixIconButton from '@/components/miuix-icon-button/index.vue'
+import MiuixIcon from '@/miuix/icon/index.vue'
+import MiuixIconButton from '@/miuix/icon-button/index.vue'
 </script>
 
 <template>

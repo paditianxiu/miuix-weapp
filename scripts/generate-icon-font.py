@@ -16,7 +16,7 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
 from fontTools.ttLib.tables.ttProgram import Program
 
 SYMBOL_ROOT = Path('miuix-icons-symbol/src/commonMain/kotlin/top/yukonga/miuix/kmp/icon/symbol')
-OUTPUT = Path(__file__).resolve().parents[1] / 'src/components/miuix-icon'
+OUTPUT = Path(__file__).resolve().parents[1] / 'src/miuix/icon'
 ALPHABET = "!#%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 ALIASES = {'close': 'close-1', 'home': 'home-screen'}
 SYMBOL_DECLARATION = re.compile(r'^val MiuixIcons\.Symbol\.([A-Za-z][A-Za-z0-9]*): VariableSymbol\b', re.MULTILINE)

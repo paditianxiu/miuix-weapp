@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'wevu'
-import MiuixButton from '../../components/miuix-button/index.vue'
-import MiuixIcon from '../../components/miuix-icon/index.vue'
+import MiuixButton from '../../miuix/button/index.vue'
+import MiuixIcon from '../../miuix/icon/index.vue'
 
 const count = ref(0)
 

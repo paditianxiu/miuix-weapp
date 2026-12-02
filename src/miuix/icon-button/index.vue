@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { MiuixIconName } from '../miuix-icon/symbols'
+import type { MiuixIconName } from '../icon/symbols'
 import { computed, ref, watch } from 'wevu'
-import MiuixIcon from '../miuix-icon/index.vue'
+import MiuixIcon from '../icon/index.vue'
 
 defineOptions({
   options: { virtualHost: true },

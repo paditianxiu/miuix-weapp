@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'wevu'
-import MiuixIconButton from '../../components/miuix-icon-button/index.vue'
-import MiuixIcon from '../../components/miuix-icon/index.vue'
+import MiuixIconButton from '../../miuix/icon-button/index.vue'
+import MiuixIcon from '../../miuix/icon/index.vue'
 
 const count = ref(0)
 const favorited = ref(false)

@@ -354,6 +354,40 @@ import MiuixLinearProgressIndicator from '@/miuix/linear-progress-indicator/inde
 - `InfiniteProgressIndicator` 显示环内旋转的圆点，默认直径 `20px`、描边 `2px`、圆点半径 `2px`，分别通过 `size`、`stroke-width`、`orbiting-dot-size` 调整。`color` 同时控制圆环和圆点。
 
 
+## Snackbar
+
+从首页进入 **Snackbar** Gallery，体验普通提示、撤销操作和常驻提示。消息在页面底部叠放，最新一条出现在最下方。
+
+```vue
+<script setup lang="ts">
+import MiuixButton from '@/miuix/button/index.vue'
+import MiuixSnackbar from '@/miuix/snackbar/index.vue'
+import { useSnackbar } from '@/miuix/snackbar/use-snackbar'
+
+const { snackbars, showSnackbar, performAction, dismissSnackbar } = useSnackbar()
+
+async function removeItem() {
+  const result = await showSnackbar('项目已移除', {
+    actionLabel: '撤销',
+    withDismissAction: true,
+    duration: 'long',
+  })
+  if (result === 'action') {
+    void showSnackbar('已撤销移除')
+  }
+}
+</script>
+
+<template>
+  <MiuixButton text="移除" @click="removeItem" />
+  <MiuixSnackbar :snackbars="snackbars" @action="performAction" @dismiss="dismissSnackbar" />
+</template>
+```
+
+- `showSnackbar(message, options)` 支持 `actionLabel`、`withDismissAction` 和 `duration`。时长默认为 `'short'`（4 秒），可设为 `'long'`（10 秒）、`'indefinite'` 或正数毫秒值。
+- 点击操作按钮返回 `'action'`。超时、点关闭按钮、左右滑动或调用 `dismissSnackbar()` 后返回 `'dismissed'`。无参 `dismissSnackbar()` 关闭最新一条可见提示。
+- `MiuixSnackbar` 支持 `:can-swipe-to-dismiss="false"`、`bottom-offset`（额外底部间距，单位 px）和 `colors`（覆盖容器、正文、操作按钮及关闭图标配色）。
+
 ## 使用方式
 
 ### 开发

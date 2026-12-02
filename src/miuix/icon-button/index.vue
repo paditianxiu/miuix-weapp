@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { MiuixIconName } from '../icon/symbols'
-import { computed, ref, watch } from 'wevu'
+import { computed } from 'wevu'
 import MiuixIcon from '../icon/index.vue'
+import { usePressFeedback } from '../use-press-feedback'
 
 defineOptions({
   options: { virtualHost: true },
@@ -32,8 +33,7 @@ defineComponentJson({
   component: true,
 })
 
-const pressed = ref(false)
-const tapFeedback = ref(0)
+const { pressed, tapFeedback, onPress, onRelease, onTap } = usePressFeedback(() => props.disabled, () => emit('click'))
 const showPress = computed(() => !props.disabled && (pressed.value || props.holdDownState))
 const buttonStyle = computed(() => ({
   minWidth: `${props.minWidth}px`,
@@ -41,33 +41,6 @@ const buttonStyle = computed(() => ({
   borderRadius: `${props.cornerRadius}px`,
   backgroundColor: props.backgroundColor || 'transparent',
 }))
-
-watch(() => props.disabled, (disabled) => {
-  if (disabled) {
-    pressed.value = false
-    tapFeedback.value = 0
-  }
-})
-
-function onPress() {
-  if (!props.disabled) {
-    pressed.value = true
-  }
-}
-
-function onRelease() {
-  pressed.value = false
-}
-
-function onTap() {
-  if (props.disabled) {
-    return
-  }
-
-  // Remount the feedback node so consecutive taps replay the fade-out.
-  tapFeedback.value = tapFeedback.value === 1 ? 2 : 1
-  emit('click')
-}
 </script>
 
 <template>

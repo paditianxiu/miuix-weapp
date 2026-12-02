@@ -47,7 +47,7 @@ const iconStyle = computed(() => {
     :aria-hidden="!description"
   >
     <image v-if="src" class="miuix-icon__image" :src="src" mode="aspectFit" :aria-hidden="true" />
-    <MiuixText v-else custom-class="miuix-icon__glyph" :aria-hidden="true" variant="inherit" :text="glyph" />
+    <MiuixText v-else custom-class="miuix-icon__glyph" :aria-hidden="true" variant="inherit" :text="glyph" :color="iconStyle.color" />
   </view>
 </template>
 

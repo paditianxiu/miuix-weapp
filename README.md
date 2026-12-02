@@ -299,6 +299,38 @@ const selected = ref<string | number>('a')
 
 `enabled` 默认为 `true`，`colors` 支持 `selectedColor` 和 `disabledSelectedColor`。`change` 事件在选中不同的选项时传出该项的 `value`。
 
+## Slider / VerticalSlider / RangeSlider
+
+从首页进入 **Slider** Gallery，可在同一页体验三个滑块组件。`Slider` 默认从左到右递增，`VerticalSlider` 默认从下到上递增，`RangeSlider` 的两个滑块可独立拖动并在重合时向两侧分开。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import MiuixRangeSlider from '@/miuix/range-slider/index.vue'
+import MiuixSlider from '@/miuix/slider/index.vue'
+import MiuixVerticalSlider from '@/miuix/vertical-slider/index.vue'
+
+const volume = ref(50)
+const brightness = ref(0.5)
+const limits = ref<[number, number]>([20, 80])
+</script>
+
+<template>
+  <MiuixSlider v-model="volume" :value-range="[0, 100]" content-description="音量" />
+  <MiuixVerticalSlider v-model="brightness" content-description="亮度" />
+  <MiuixRangeSlider v-model="limits" :value-range="[0, 100]" content-description="数值区间" />
+</template>
+```
+
+| 属性或事件 | 说明 |
+| --- | --- |
+| `v-model`、`value-range` | 单值滑块绑定数字，区间滑块绑定 `[下限, 上限]`。`value-range` 默认 `[0, 1]`。 |
+| `steps`、`show-key-points` | 默认连续。`steps` 表示在两端之间增加多少个等距步进位置。启用 `show-key-points` 后显示刻度。 |
+| `key-points`、`magnet-threshold` | 自定义关键点。连续模式下，距离关键点不超过整个量程的 `magnet-threshold` 倍时自动吸附，默认 `0.02`。 |
+| `enabled`、`reverse-direction` | `enabled` 默认开启，设为 `false` 进入禁用状态。`reverse-direction` 反转递增方向。 |
+| `thickness`、`length`、`colors` | 轨道默认厚 `28px`。水平轨道默认占满可用宽度，垂直轨道默认长 `200px`。`colors` 可覆盖 `foregroundColor`、`backgroundColor`、`thumbColor` 等配色。 |
+| `change`、`change-end` | 数值变化时触发 `change`，一次点击或拖动完成时触发 `change-end`，两者分别传出当前数字或区间。 |
+
 ## 使用方式
 
 ### 开发

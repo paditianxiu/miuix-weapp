@@ -13,6 +13,7 @@ const components = [
   { name: 'Switch', description: '开关切换、滑动和禁用状态', url: '/pages/switch/index' },
   { name: 'Checkbox', description: '选中、半选与禁用复选框', url: '/pages/checkbox/index' },
   { name: 'RadioButton', description: '勾选样式与单选列表', url: '/pages/radio-button/index' },
+  { name: 'Slider', description: '水平、垂直和区间滑块', url: '/pages/slider/index' },
 ]
 
 definePageJson({

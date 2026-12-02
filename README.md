@@ -176,6 +176,42 @@ import MiuixSmallTitle from '@/miuix/small-title/index.vue'
 | `text-color` | 标题颜色，默认 `#8c93b0`。 |
 | `inside-margin` | 内边距，默认垂直 `8 px`、水平 `28 px`。数字统一按 px 处理，也接受 CSS `padding` 字符串。 |
 
+## BasicComponent
+
+用于设置页与列表的通用行。从首页进入 **BasicComponent** 页面可查看普通行、可点击行、带首部图标的行和禁用行。
+
+```vue
+<script setup lang="ts">
+import MiuixBasicComponent from '@/miuix/basic-component/index.vue'
+import MiuixIcon from '@/miuix/icon/index.vue'
+</script>
+
+<template>
+  <MiuixBasicComponent title="无线网络" summary="已连接" clickable @click="openNetworkSettings">
+    <template #startAction>
+      <MiuixIcon name="wifi-73-bars" />
+    </template>
+    <template #endActions>
+      <MiuixIcon name="chevron-forward" :size="16" />
+    </template>
+  </MiuixBasicComponent>
+</template>
+```
+
+| 属性或插槽 | 说明 |
+| --- | --- |
+| `title`、`summary` | 可分别省略。默认使用 `Text` 的 `headline1` 和 `body2` 样式。 |
+| `title-color`、`summary-color` | 标题和摘要的正常颜色，默认为黑色和 60% 不透明度的黑色。 |
+| `disabled-title-color`、`disabled-summary-color` | 禁用时的文字颜色，默认均为 `#b2b2b2`。 |
+| `inside-margin` | 默认四周 `16 px`。数字按 px 处理，也接受 CSS `padding` 字符串。 |
+| `clickable`、`enabled` | 开启 `clickable` 后，整行提供按压反馈并触发 `click` 事件。`enabled` 默认为 `true`，设为 `false` 时禁用整行点击。 |
+| `hold-down-state` | 在 `enabled` 为 `true` 时保持按下外观，可独立于 `clickable` 使用。 |
+| `on-click-label`、`role` | 无障碍标签和角色。开启 `clickable` 后默认角色为 `button`。 |
+| `startAction`、`endActions`、`bottomAction` | 首部、尾部和底部的可选插槽。 |
+| 默认插槽 | 替换标题和摘要所在的中间区域。 |
+
+在可点击行的插槽中嵌套独立操作时，可在操作外层的原生 `view` 上使用 `@tap.stop`，分别处理操作与整行点击。
+
 ## 使用方式
 
 ### 开发

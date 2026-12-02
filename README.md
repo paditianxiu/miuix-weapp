@@ -241,6 +241,25 @@ const username = ref('')
 
 `focus`、`blur` 和 `confirm` 事件传出当前输入值。
 
+## Switch
+
+点击或水平拖动开关，使用 `v-model` 绑定布尔值。首页的 **Switch** Gallery 展示开启、关闭和两种禁用状态。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import MiuixSwitch from '@/miuix/switch/index.vue'
+
+const notifications = ref(false)
+</script>
+
+<template>
+  <MiuixSwitch v-model="notifications" content-description="通知" />
+</template>
+```
+
+`enabled` 默认为 `true`。可以通过 `colors` 覆盖轨道和滑块颜色，例如 `{ checkedTrackColor: '#1b9a6e' }`。颜色键为 `checked`、`unchecked`、`disabledChecked` 或 `disabledUnchecked` 加上 `TrackColor` 或 `ThumbColor`。`change` 事件传出切换后的布尔值。
+
 ## 使用方式
 
 ### 开发

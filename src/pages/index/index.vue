@@ -10,6 +10,7 @@ const components = [
   { name: 'SmallTitle', description: '设置与列表的分组小标题', url: '/pages/small-title/index' },
   { name: 'BasicComponent', description: '设置列表项、操作插槽与按压反馈', url: '/pages/basic-component/index' },
   { name: 'TextField', description: '浮动标签、单行与多行输入', url: '/pages/text-field/index' },
+  { name: 'Switch', description: '开关切换、滑动和禁用状态', url: '/pages/switch/index' },
 ]
 
 definePageJson({

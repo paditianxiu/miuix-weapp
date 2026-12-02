@@ -212,6 +212,35 @@ import MiuixIcon from '@/miuix/icon/index.vue'
 
 在可点击行的插槽中嵌套独立操作时，可在操作外层的原生 `view` 上使用 `@tap.stop`，分别处理操作与整行点击。
 
+## TextField
+
+设置 `label` 后，输入文字时标签会上移。使用 `use-label-as-placeholder` 将标签作为普通占位符。首页的 **TextField** Gallery 展示浮动标签、多行占位符、禁用和只读状态。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import MiuixTextField from '@/miuix/text-field/index.vue'
+
+const username = ref('')
+</script>
+
+<template>
+  <MiuixTextField v-model="username" label="Username" :maxlength="20" />
+</template>
+```
+
+| 属性或插槽 | 说明 |
+| --- | --- |
+| `v-model`、`label` | 输入值与浮动标签。 |
+| `placeholder`、`use-label-as-placeholder` | 无浮动标签时显示占位符。设置 `use-label-as-placeholder` 后，默认使用 `label` 作为占位符。 |
+| `enabled`、`read-only` | `enabled` 默认为 `true`。只读模式可长按选择文字，密码以圆点显示。 |
+| `multiline`、`type`、`password` | 默认单行。多行模式随内容增长。键盘类型 `type` 和密码遮盖适用于单行。 |
+| `maxlength`、`confirm-type` | 字符数限制与键盘确认键类型，默认 `-1`（不限长度）和 `done`。 |
+| `corner-radius`、`background-color`、`border-color`、`label-color`、`text-color` | 圆角、背景、聚焦描边、标签和文字颜色。 |
+| `leadingIcon`、`trailingIcon` | 首尾图标插槽。 |
+
+`focus`、`blur` 和 `confirm` 事件传出当前输入值。
+
 ## 使用方式
 
 ### 开发

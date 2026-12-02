@@ -4,6 +4,9 @@ import MiuixText from '../../miuix/text/index.vue'
 
 definePageJson({
   navigationBarTitleText: '页面布局',
+  navigationBarBackgroundColor: '#0f172a',
+  navigationBarTextStyle: 'white',
+  backgroundColor: '#f3f6fb',
 })
 
 const currentLayout = ref<'default' | 'admin' | 'none'>('default')
@@ -86,6 +89,7 @@ function clearLayout() {
   box-sizing: border-box;
   min-height: 100vh;
   padding: 28rpx 28rpx 40rpx;
+  background: #f3f6fb;
 }
 
 .hero,

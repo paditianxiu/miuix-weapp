@@ -5,9 +5,6 @@ import MiuixText from '../../miuix/text/index.vue'
 
 definePageJson({
   navigationBarTitleText: 'SmallTitle',
-  navigationBarBackgroundColor: '#f7f7f7',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#f7f7f7',
 })
 </script>
 
@@ -35,7 +32,6 @@ definePageJson({
   box-sizing: border-box;
   min-height: 100vh;
   padding: 24rpx 32rpx 56rpx;
-  background: #f7f7f7;
 }
 
 .small-title-demo__groups {

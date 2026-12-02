@@ -22,9 +22,6 @@ function toggleHold() {
 
 definePageJson({
   navigationBarTitleText: 'Card',
-  navigationBarBackgroundColor: '#f7f7f7',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#f7f7f7',
 })
 </script>
 
@@ -81,7 +78,6 @@ definePageJson({
   min-height: 100vh;
   padding: 24rpx 32rpx 56rpx;
   color: #1a1a1a;
-  background: #f7f7f7;
 }
 
 .card-demo__title {

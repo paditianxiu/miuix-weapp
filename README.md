@@ -331,6 +331,29 @@ const limits = ref<[number, number]>([20, 80])
 | `thickness`、`length`、`colors` | 轨道默认厚 `28px`。水平轨道默认占满可用宽度，垂直轨道默认长 `200px`。`colors` 可覆盖 `foregroundColor`、`backgroundColor`、`thumbColor` 等配色。 |
 | `change`、`change-end` | 数值变化时触发 `change`，一次点击或拖动完成时触发 `change-end`，两者分别传出当前数字或区间。 |
 
+## LinearProgressIndicator / CircularProgressIndicator / InfiniteProgressIndicator
+
+从首页进入 **ProgressIndicator** Gallery，拖动滑块可同时调整线性和环形进度。
+
+```vue
+<script setup lang="ts">
+import MiuixCircularProgressIndicator from '@/miuix/circular-progress-indicator/index.vue'
+import MiuixInfiniteProgressIndicator from '@/miuix/infinite-progress-indicator/index.vue'
+import MiuixLinearProgressIndicator from '@/miuix/linear-progress-indicator/index.vue'
+</script>
+
+<template>
+  <MiuixLinearProgressIndicator :progress="0.65" content-description="上传进度" />
+  <MiuixCircularProgressIndicator :size="40" content-description="同步中" />
+  <MiuixInfiniteProgressIndicator color="#3482ff" content-description="正在加载" />
+</template>
+```
+
+- `LinearProgressIndicator` 和 `CircularProgressIndicator` 的 `progress` 取值为 `0` 到 `1`，省略或传 `null` 时播放循环加载动画。`colors` 可覆盖 `foregroundColor` 和 `backgroundColor`。
+- 线性进度条默认高 `6px`，通过 `height` 调整。环形进度默认直径 `30px`、描边 `4px`，通过 `size` 和 `stroke-width` 调整。
+- `InfiniteProgressIndicator` 显示环内旋转的圆点，默认直径 `20px`、描边 `2px`、圆点半径 `2px`，分别通过 `size`、`stroke-width`、`orbiting-dot-size` 调整。`color` 同时控制圆环和圆点。
+
+
 ## 使用方式
 
 ### 开发

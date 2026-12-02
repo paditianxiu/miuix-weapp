@@ -17,9 +17,6 @@ const steppedRangeLabel = computed(() => `步进 · ${rangeStep.value[0]}% – $
 
 definePageJson({
   navigationBarTitleText: 'Slider',
-  navigationBarBackgroundColor: '#ffedd5',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#ffedd5',
 })
 </script>
 
@@ -90,7 +87,6 @@ definePageJson({
   box-sizing: border-box;
   min-height: 100vh;
   padding: 24px;
-  background: linear-gradient(to bottom right, #ffedd5, #fee2e2);
 }
 
 .slider-demo__sections {

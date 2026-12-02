@@ -8,9 +8,6 @@ const mixed = ref<boolean | 'indeterminate'>('indeterminate')
 
 definePageJson({
   navigationBarTitleText: 'Checkbox',
-  navigationBarBackgroundColor: '#ffedd5',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#ffedd5',
 })
 </script>
 
@@ -39,7 +36,6 @@ definePageJson({
   justify-content: center;
   min-height: 100vh;
   padding: 16px;
-  background: linear-gradient(to bottom right, #ffedd5, #fee2e2);
 }
 
 .checkbox-demo__controls,

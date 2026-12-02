@@ -7,9 +7,6 @@ const second = ref(true)
 
 definePageJson({
   navigationBarTitleText: 'Switch',
-  navigationBarBackgroundColor: '#ffedd5',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#ffedd5',
 })
 </script>
 
@@ -32,7 +29,6 @@ definePageJson({
   justify-content: center;
   min-height: 100vh;
   padding: 16px;
-  background: linear-gradient(to bottom right, #ffedd5, #fee2e2);
 }
 
 .switch-demo__row {

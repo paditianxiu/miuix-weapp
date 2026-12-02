@@ -14,13 +14,11 @@ const components = [
   { name: 'Checkbox', description: '选中、半选与禁用复选框', url: '/pages/checkbox/index' },
   { name: 'RadioButton', description: '勾选样式与单选列表', url: '/pages/radio-button/index' },
   { name: 'Slider', description: '水平、垂直和区间滑块', url: '/pages/slider/index' },
+  { name: 'ProgressIndicator', description: '线性、环形和环绕点进度指示器', url: '/pages/progress-indicator/index' },
 ]
 
 definePageJson({
   navigationBarTitleText: 'MIUIX',
-  navigationBarBackgroundColor: '#f7f7f7',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#f7f7f7',
 })
 </script>
 
@@ -51,7 +49,6 @@ definePageJson({
   min-height: 100vh;
   padding: 24rpx 32rpx 56rpx;
   color: #1a1a1a;
-  background: #f7f7f7;
 }
 
 .component-index__title {

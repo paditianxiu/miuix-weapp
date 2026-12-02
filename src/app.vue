@@ -5,8 +5,9 @@ defineAppJson({
   pages: autoRoutes.pages,
   window: {
     navigationBarTitleText: 'Wevu 模板',
-    navigationBarBackgroundColor: '#0f172a',
-    navigationBarTextStyle: 'white',
+    navigationBarBackgroundColor: '#f7f7f7',
+    navigationBarTextStyle: 'black',
+    backgroundColor: '#f7f7f7',
   },
   style: 'v2',
   componentFramework: 'glass-easel',
@@ -16,7 +17,9 @@ defineAppJson({
 
 <style>
 page {
+  --miuix-gallery-background: #f7f7f7;
+
   color: #0f172a;
-  background: #f3f6fb;
+  background: var(--miuix-gallery-background);
 }
 </style>

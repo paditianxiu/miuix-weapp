@@ -63,9 +63,6 @@ function clearSearch() {
 
 definePageJson({
   navigationBarTitleText: 'Icon',
-  navigationBarBackgroundColor: '#f7f7f7',
-  navigationBarTextStyle: 'black',
-  backgroundColor: '#f7f7f7',
 })
 </script>
 
@@ -109,7 +106,6 @@ definePageJson({
   min-height: 100vh;
   padding: 24rpx 32rpx 56rpx;
   color: #1a1a1a;
-  background: #f7f7f7;
 }
 
 .icon-gallery__title {
@@ -124,7 +120,7 @@ definePageJson({
   top: 0;
   z-index: 1;
   padding: 12rpx 0;
-  background: #f7f7f7;
+  background: var(--miuix-gallery-background, #f7f7f7);
 }
 
 .icon-gallery__search {

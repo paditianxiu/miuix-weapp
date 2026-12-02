@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'wevu'
+import MiuixInfiniteProgressIndicator from '../infinite-progress-indicator/index.vue'
 import MiuixText from '../text/index.vue'
 
 defineOptions({
@@ -67,7 +68,6 @@ function onTap() {
     class="miuix-button"
     :class="buttonClasses"
     :disabled="inactive"
-    :loading="loading"
     :aria-label="contentDescription"
     hover-class="none"
     @touchstart="onPress"
@@ -81,6 +81,9 @@ function onTap() {
       <view v-else-if="tapFeedback === 2" class="miuix-button__feedback miuix-button__feedback--tap" />
     </view>
     <view class="miuix-button__content">
+      <view v-if="loading" aria-hidden="true">
+        <MiuixInfiniteProgressIndicator color="currentColor" :size="16" :orbiting-dot-size="1.5" />
+      </view>
       <MiuixText v-if="text" variant="inherit" :text="text" />
       <slot v-else />
     </view>

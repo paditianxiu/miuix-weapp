@@ -93,6 +93,38 @@ import MiuixIconButton from '@/miuix/icon-button/index.vue'
 
 按钮可用时触发 `click`，事件无业务参数。
 
+## Card
+
+从首页进入 **Card** 页面，可试用基础容器、自定义样式和交互反馈。
+
+```vue
+<script setup lang="ts">
+import MiuixCard from '@/miuix/card/index.vue'
+</script>
+
+<template>
+  <MiuixCard :inside-margin="16">
+    <text>卡片内容</text>
+  </MiuixCard>
+  <MiuixCard clickable :inside-margin="16" press-feedback-type="sink" show-indication @click="openDetails">
+    <text>查看详情</text>
+  </MiuixCard>
+</template>
+```
+
+| 属性 | 说明 |
+| --- | --- |
+| `corner-radius` | CSS 圆角半径，默认 `16`（px）。 |
+| `inside-margin` | 内边距，默认 `0`。数字按 px 处理，也支持 CSS `padding` 字符串，如 `12px 16px`。 |
+| `background-color`、`content-color` | 背景色和内容文字颜色，默认分别为白色和黑色。 |
+| `clickable` | 启用整卡交互，默认关闭。内容通过默认插槽纵向排列。 |
+| `content-description` | 可交互卡片的可选无障碍标签。 |
+| `press-feedback-type` | `none`（默认）、`sink`（缩小）或 `tilt`（朝触点方向倾斜）。 |
+| `show-indication` | 按压时显示半透明底色，默认关闭。 |
+| `hold-down-state` | 保持可交互卡片的按压效果，默认关闭。 |
+
+可交互卡片支持 `click` 和 `longpress` 事件，均无业务参数。
+
 ## 使用方式
 
 ### 开发

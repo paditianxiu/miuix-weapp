@@ -3,6 +3,7 @@ const components = [
   { name: 'Icon', description: '内置图标图鉴', url: '/pages/icon/index' },
   { name: 'Button', description: '按钮样式与交互状态', url: '/pages/button/index' },
   { name: 'IconButton', description: '图标按钮与按压反馈', url: '/pages/icon-button/index' },
+  { name: 'Card', description: '内容容器与卡片按压反馈', url: '/pages/card/index' },
 ]
 
 definePageJson({

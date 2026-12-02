@@ -7,6 +7,7 @@ const components = [
   { name: 'IconButton', description: '图标按钮与按压反馈', url: '/pages/icon-button/index' },
   { name: 'Card', description: '内容容器与卡片按压反馈', url: '/pages/card/index' },
   { name: 'Text', description: '文字样式、换行与省略', url: '/pages/text/index' },
+  { name: 'SmallTitle', description: '设置与列表的分组小标题', url: '/pages/small-title/index' },
 ]
 
 definePageJson({

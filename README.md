@@ -155,6 +155,27 @@ import MiuixText from '@/miuix/text/index.vue'
 | `block`、`selectable` | `block` 启用块级显示。通过 `text` 传入内容时，`selectable` 启用长按选中文字。 |
 | `custom-class` | 给渲染节点应用调用方的样式类，可配合 `inherit` 沿用原有排版。 |
 
+## SmallTitle
+
+用于设置页、列表和卡片的分组标题，使用 Text 的 `subtitle` 样式（14 px、粗体）。
+
+```vue
+<script setup lang="ts">
+import MiuixSmallTitle from '@/miuix/small-title/index.vue'
+</script>
+
+<template>
+  <MiuixSmallTitle text="常规设置" />
+  <MiuixSmallTitle text="高级设置" text-color="#3482ff" inside-margin="4px 16px" />
+</template>
+```
+
+| 属性 | 说明 |
+| --- | --- |
+| `text` | 标题文案，必填。 |
+| `text-color` | 标题颜色，默认 `#8c93b0`。 |
+| `inside-margin` | 内边距，默认垂直 `8 px`、水平 `28 px`。数字统一按 px 处理，也接受 CSS `padding` 字符串。 |
+
 ## 使用方式
 
 ### 开发

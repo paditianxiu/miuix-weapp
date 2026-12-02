@@ -16,6 +16,7 @@ const components = [
   { name: 'Slider', description: '水平、垂直和区间滑块', url: '/pages/slider/index' },
   { name: 'ProgressIndicator', description: '线性、环形和环绕点进度指示器', url: '/pages/progress-indicator/index' },
   { name: 'Snackbar', description: '底部提示、撤销操作和滑动关闭', url: '/pages/snackbar/index' },
+  { name: 'Badge', description: '圆点、数字角标和图标叠加', url: '/pages/badge/index' },
 ]
 
 definePageJson({

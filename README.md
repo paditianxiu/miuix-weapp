@@ -4,7 +4,7 @@
 
 ## Icon
 
-首页的 Icon Gallery 按首字母展示全部内置图标，可连续滚动浏览、按名称搜索。组件在 Wevu SFC 中可直接导入：
+从首页进入 **Icon** 页面，可按首字母浏览全部内置图标或按名称搜索。组件在 Wevu SFC 中可直接导入：
 
 ```vue
 <script setup lang="ts">
@@ -34,6 +34,64 @@ import MiuixIcon from '@/components/miuix-icon/index.vue'
 ```powershell
 py scripts/generate-icon-font.py 'C:\Code\android\miuix'
 ```
+
+## Button
+
+从首页进入 **Button** 页面，可预览各状态和点击反馈。
+
+```vue
+<script setup lang="ts">
+import MiuixButton from '@/components/miuix-button/index.vue'
+</script>
+
+<template>
+  <MiuixButton variant="primary" text="保存" @click="save" />
+  <MiuixButton variant="text">取消</MiuixButton>
+  <MiuixButton block loading text="保存中" />
+</template>
+```
+
+| 属性 | 说明 |
+| --- | --- |
+| `variant` | `secondary`（默认）、`primary`、`text`（透明背景）。 |
+| `text` | 按钮文案。留空时使用默认插槽，可放入图标和文字。 |
+| `disabled` | 禁用按钮，应用禁用配色。 |
+| `loading` | 显示加载指示并拦截点击。 |
+| `block` | 占满可用宽度。 |
+| `content-description` | 可选的无障碍标签，可用于只有图标的按钮。 |
+
+按钮可用时触发 `click`，事件无业务参数。
+
+## IconButton
+
+从首页进入 **IconButton** 页面，可体验默认、禁用、自定义背景和常驻按压状态。
+
+```vue
+<script setup lang="ts">
+import MiuixIcon from '@/components/miuix-icon/index.vue'
+import MiuixIconButton from '@/components/miuix-icon-button/index.vue'
+</script>
+
+<template>
+  <MiuixIconButton name="more" content-description="更多" @click="openMenu" />
+  <MiuixIconButton background-color="#3482ff" content-description="添加" @click="addItem">
+    <MiuixIcon name="add" tint="#fff" />
+  </MiuixIconButton>
+</template>
+```
+
+| 属性 | 说明 |
+| --- | --- |
+| `name` | 内置图标名。省略时使用默认插槽，可放入自定义图标。 |
+| `icon-size` | 内置图标的宽高，默认 `24`（px）。也可传入带单位的字符串，如 `48rpx`。 |
+| `content-description` | 按钮的无障碍标签，例如「搜索」或「删除」。 |
+| `disabled` | 禁用按钮，停止按压反馈和 `click` 事件。 |
+| `hold-down-state` | 保持按压高亮，用于菜单打开等状态。 |
+| `background-color` | CSS 背景色，默认透明。 |
+| `min-width`、`min-height` | 按钮的最小宽高，默认均为 `40`（px）。 |
+| `corner-radius` | CSS 圆角半径，默认 `40`（px），默认尺寸下呈圆形。 |
+
+按钮可用时触发 `click`，事件无业务参数。
 
 ## 使用方式
 

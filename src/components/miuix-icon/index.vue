@@ -32,7 +32,7 @@ const iconStyle = computed(() => {
   const size = typeof props.size === 'number' ? `${props.size}px` : props.size
   const nativeColor = iconName.value ? iconNativeColors[iconName.value] : undefined
   const color = props.tint === null ? (nativeColor ?? '#000') : (props.tint || 'inherit')
-  return { width: size, height: size, fontSize: size, lineHeight: size, color }
+  return { width: size, height: size, fontSize: size, color }
 })
 </script>
 
@@ -54,16 +54,19 @@ const iconStyle = computed(() => {
 @import './symbols.css';
 
 .miuix-icon {
-  display: inline-block;
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   vertical-align: middle;
-  text-align: center;
 }
 
 .miuix-icon__glyph {
+  display: block;
   font-family: 'Miuix Weapp Icons', sans-serif;
   font-style: normal;
   font-weight: normal;
+  line-height: 1;
 }
 
 .miuix-icon__image {

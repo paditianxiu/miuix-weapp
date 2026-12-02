@@ -2,6 +2,7 @@
 import { ref } from 'wevu'
 import MiuixIconButton from '../../miuix/icon-button/index.vue'
 import MiuixIcon from '../../miuix/icon/index.vue'
+import MiuixText from '../../miuix/text/index.vue'
 
 const count = ref(0)
 const favorited = ref(false)
@@ -28,7 +29,7 @@ definePageJson({
     <view class="icon-button-demo__title" aria-role="heading">IconButton</view>
     <view class="icon-button-demo__card">
       <view class="icon-button-demo__group">
-        <text class="icon-button-demo__label">默认与禁用</text>
+        <MiuixText custom-class="icon-button-demo__label" variant="inherit" text="默认与禁用" />
         <view class="icon-button-demo__row">
           <MiuixIconButton name="more" content-description="更多" @click="increment" />
           <MiuixIconButton
@@ -41,7 +42,7 @@ definePageJson({
         </view>
       </view>
       <view class="icon-button-demo__group">
-        <text class="icon-button-demo__label">背景、圆角与常驻按压态</text>
+        <MiuixText custom-class="icon-button-demo__label" variant="inherit" text="背景、圆角与常驻按压态" />
         <view class="icon-button-demo__row">
           <MiuixIconButton name="search" background-color="#eaf2ff" content-description="搜索" @click="increment" />
           <MiuixIconButton
@@ -57,7 +58,7 @@ definePageJson({
           <MiuixIconButton name="edit" hold-down-state content-description="编辑" @click="increment" />
         </view>
       </view>
-      <text class="icon-button-demo__label">已点击 {{ count }} 次</text>
+      <MiuixText custom-class="icon-button-demo__label" variant="inherit" :text="`已点击 ${count} 次`" />
     </view>
   </view>
 </template>

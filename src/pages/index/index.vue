@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import MiuixText from '../../miuix/text/index.vue'
+
 const components = [
   { name: 'Icon', description: '内置图标图鉴', url: '/pages/icon/index' },
   { name: 'Button', description: '按钮样式与交互状态', url: '/pages/button/index' },
   { name: 'IconButton', description: '图标按钮与按压反馈', url: '/pages/icon-button/index' },
   { name: 'Card', description: '内容容器与卡片按压反馈', url: '/pages/card/index' },
+  { name: 'Text', description: '文字样式、换行与省略', url: '/pages/text/index' },
 ]
 
 definePageJson({
@@ -26,10 +29,10 @@ definePageJson({
         hover-class="component-index__item--pressed"
       >
         <view class="component-index__summary">
-          <text class="component-index__name">{{ component.name }}</text>
-          <text class="component-index__description">{{ component.description }}</text>
+          <MiuixText custom-class="component-index__name" variant="inherit" :text="component.name" />
+          <MiuixText custom-class="component-index__description" variant="inherit" :text="component.description" />
         </view>
-        <text class="component-index__arrow" :aria-hidden="true">›</text>
+        <MiuixText custom-class="component-index__arrow" :aria-hidden="true" variant="inherit" text="›" />
       </navigator>
     </view>
   </view>

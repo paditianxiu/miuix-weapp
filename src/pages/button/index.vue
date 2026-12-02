@@ -2,6 +2,7 @@
 import { ref } from 'wevu'
 import MiuixButton from '../../miuix/button/index.vue'
 import MiuixIcon from '../../miuix/icon/index.vue'
+import MiuixText from '../../miuix/text/index.vue'
 
 const count = ref(0)
 
@@ -33,10 +34,10 @@ definePageJson({
       <MiuixButton block @click="increment">
         <view class="button-demo__label">
           <MiuixIcon name="favorites" :size="20" />
-          <text>收藏</text>
+          <MiuixText variant="inherit" text="收藏" />
         </view>
       </MiuixButton>
-      <text class="button-demo__count">已点击 {{ count }} 次</text>
+      <MiuixText custom-class="button-demo__count" variant="inherit" :text="`已点击 ${count} 次`" />
     </view>
   </view>
 </template>

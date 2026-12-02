@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import MiuixText from '../miuix/text/index.vue'
+
 const props = defineProps<{
   subtitle?: string
   title?: string
@@ -12,15 +14,9 @@ defineComponentJson({
 <template>
   <view class="layout-admin">
     <view class="layout-admin__hero">
-      <text class="layout-admin__eyebrow">
-        layouts/admin.vue
-      </text>
-      <text class="layout-admin__title">
-        {{ props.title || 'Admin Layout' }}
-      </text>
-      <text class="layout-admin__subtitle">
-        {{ props.subtitle || '页面内容通过默认 slot 注入到布局中。' }}
-      </text>
+      <MiuixText custom-class="layout-admin__eyebrow" variant="inherit" text="layouts/admin.vue" />
+      <MiuixText custom-class="layout-admin__title" variant="inherit" :text="props.title || 'Admin Layout'" />
+      <MiuixText custom-class="layout-admin__subtitle" variant="inherit" :text="props.subtitle || '页面内容通过默认 slot 注入到布局中。'" />
     </view>
     <view class="layout-admin__body">
       <slot />

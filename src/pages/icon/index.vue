@@ -2,6 +2,7 @@
 import type { MiuixIconName } from '../../miuix/icon/symbols'
 import { computed, ref } from 'wevu'
 import { iconAliasNames, iconGlyphs } from '../../miuix/icon/symbols'
+import MiuixText from '../../miuix/text/index.vue'
 
 interface GalleryIcon {
   name: MiuixIconName
@@ -73,7 +74,7 @@ definePageJson({
     <view class="icon-gallery__title" aria-role="heading">Icon Gallery</view>
     <view class="icon-gallery__toolbar">
       <view class="icon-gallery__search">
-        <text class="icon-gallery__glyph icon-gallery__search-glyph" :aria-hidden="true">{{ searchGlyph }}</text>
+        <MiuixText custom-class="icon-gallery__glyph icon-gallery__search-glyph" :aria-hidden="true" variant="inherit" :text="searchGlyph" />
         <input
           class="icon-gallery__input"
           type="text"
@@ -91,8 +92,8 @@ definePageJson({
       <view class="icon-gallery__letter" aria-role="heading">{{ section.letter }}</view>
       <view class="icon-gallery__grid">
         <view v-for="icon in section.icons" :key="icon.name" class="icon-gallery__tile">
-          <text class="icon-gallery__glyph" :aria-hidden="true">{{ icon.glyph }}</text>
-          <text class="icon-gallery__name" user-select>{{ icon.name }}</text>
+          <MiuixText custom-class="icon-gallery__glyph" :aria-hidden="true" variant="inherit" :text="icon.glyph" />
+          <MiuixText custom-class="icon-gallery__name" selectable variant="inherit" :text="icon.name" />
         </view>
       </view>
     </view>

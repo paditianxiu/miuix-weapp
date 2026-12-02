@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'wevu'
+import MiuixText from '../text/index.vue'
 
 defineOptions({
   options: { virtualHost: true },
@@ -80,7 +81,7 @@ function onTap() {
       <view v-else-if="tapFeedback === 2" class="miuix-button__feedback miuix-button__feedback--tap" />
     </view>
     <view class="miuix-button__content">
-      <text v-if="text">{{ text }}</text>
+      <MiuixText v-if="text" variant="inherit" :text="text" />
       <slot v-else />
     </view>
   </button>
@@ -136,8 +137,13 @@ button.miuix-button[disabled] {
 }
 
 @keyframes miuix-button-tap {
-  from { opacity: 0.12; }
-  to { opacity: 0; }
+  from {
+    opacity: 0.12;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 .miuix-button--primary {

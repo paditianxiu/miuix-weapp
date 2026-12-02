@@ -100,14 +100,15 @@ import MiuixIconButton from '@/miuix/icon-button/index.vue'
 ```vue
 <script setup lang="ts">
 import MiuixCard from '@/miuix/card/index.vue'
+import MiuixText from '@/miuix/text/index.vue'
 </script>
 
 <template>
   <MiuixCard :inside-margin="16">
-    <text>卡片内容</text>
+    <MiuixText text="卡片内容" />
   </MiuixCard>
   <MiuixCard clickable :inside-margin="16" press-feedback-type="sink" show-indication @click="openDetails">
-    <text>查看详情</text>
+    <MiuixText text="查看详情" />
   </MiuixCard>
 </template>
 ```
@@ -124,6 +125,35 @@ import MiuixCard from '@/miuix/card/index.vue'
 | `hold-down-state` | 保持可交互卡片的按压效果，默认关闭。 |
 
 可交互卡片支持 `click` 和 `longpress` 事件，均无业务参数。
+
+## Text
+
+从首页进入 **Text** 页面，可预览字号预设、颜色、换行和省略效果。
+
+```vue
+<script setup lang="ts">
+import MiuixText from '@/miuix/text/index.vue'
+</script>
+
+<template>
+  <MiuixText variant="title2">标题</MiuixText>
+  <MiuixText :max-lines="2" overflow="ellipsis" text="最多显示两行文字" />
+  <MiuixText selectable text="长按可选择文本" />
+</template>
+```
+
+| 属性 | 说明 |
+| --- | --- |
+| `text` | 接受字符串或数字。省略或传 `null` 时渲染默认插槽。 |
+| `variant` | 默认 `main`（17 px），另有 `paragraph`、`body1`、`body2`、`button`、`footnote1`、`footnote2`、`headline1`、`headline2`、`subtitle` 和 `title1` 至 `title4`。`inherit` 继承字号和行高，适合沿用上下文样式。 |
+| `color` | 文字颜色，省略时继承父级。 |
+| `font-size`、`line-height`、`letter-spacing` | 数字按 px 处理，也支持 CSS 长度字符串，例如 `34rpx` 或 `1.4em`。 |
+| `font-weight`、`font-style`、`font-family`、`text-align`、`text-decoration` | 覆盖对应的 CSS 文字样式。 |
+| `max-lines`、`min-lines` | 限制最多显示行数或预留最少行数。 |
+| `overflow` | `clip` 为默认裁切方式。`ellipsis` 可配合 `max-lines` 或 `:soft-wrap="false"` 显示末尾省略号。`visible` 允许内容完整显示。 |
+| `soft-wrap` | 默认自动换行。设为 `false` 后保留显式换行。 |
+| `block`、`selectable` | `block` 启用块级显示。通过 `text` 传入内容时，`selectable` 启用长按选中文字。 |
+| `custom-class` | 给渲染节点应用调用方的样式类，可配合 `inherit` 沿用原有排版。 |
 
 ## 使用方式
 

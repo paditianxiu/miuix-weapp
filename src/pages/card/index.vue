@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'wevu'
 import MiuixCard from '../../miuix/card/index.vue'
+import MiuixText from '../../miuix/text/index.vue'
 
 const taps = ref(0)
 const longPresses = ref(0)
@@ -32,8 +33,8 @@ definePageJson({
     <view class="card-demo__title" aria-role="heading">Card</view>
     <view class="card-demo__examples">
       <MiuixCard :inside-margin="16" background-color="#3482ff" content-color="#fff">
-        <text class="card-demo__theme-title">Card</text>
-        <text class="card-demo__theme-description">This is a Card</text>
+        <MiuixText custom-class="card-demo__theme-title" variant="inherit" text="Card" />
+        <MiuixText custom-class="card-demo__theme-description" variant="inherit" text="This is a Card" />
       </MiuixCard>
       <view class="card-demo__row">
         <view class="card-demo__cell">
@@ -47,8 +48,8 @@ definePageJson({
             @click="onTap"
             @longpress="toggleHold"
           >
-            <text class="card-demo__heading">下沉反馈</text>
-            <text class="card-demo__description">长按{{ held ? '解除' : '保持' }}按压</text>
+            <MiuixText custom-class="card-demo__heading" variant="inherit" text="下沉反馈" />
+            <MiuixText custom-class="card-demo__description" variant="inherit" :text="`长按${held ? '解除' : '保持'}按压`" />
           </MiuixCard>
         </view>
         <view class="card-demo__cell">
@@ -60,15 +61,15 @@ definePageJson({
             @click="onTap"
             @longpress="onLongPress"
           >
-            <text class="card-demo__heading">倾斜反馈</text>
-            <text class="card-demo__description">轻触卡片四角</text>
+            <MiuixText custom-class="card-demo__heading" variant="inherit" text="倾斜反馈" />
+            <MiuixText custom-class="card-demo__description" variant="inherit" text="轻触卡片四角" />
           </MiuixCard>
         </view>
       </view>
-      <text class="card-demo__count">点击 {{ taps }} 次 · 长按 {{ longPresses }} 次</text>
+      <MiuixText custom-class="card-demo__count" variant="inherit" :text="`点击 ${taps} 次 · 长按 ${longPresses} 次`" />
       <MiuixCard :inside-margin="16">
-        <text class="card-demo__heading">基础卡片</text>
-        <text class="card-demo__description">可在默认插槽中放入文字、图标或操作按钮。</text>
+        <MiuixText custom-class="card-demo__heading" variant="inherit" text="基础卡片" />
+        <MiuixText custom-class="card-demo__description" variant="inherit" text="可在默认插槽中放入文字、图标或操作按钮。" />
       </MiuixCard>
     </view>
   </view>

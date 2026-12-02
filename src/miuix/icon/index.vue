@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { MiuixIconName } from './symbols'
 import { computed } from 'wevu'
+import MiuixText from '../text/index.vue'
 import { iconGlyphs, iconNativeColors } from './symbols'
 
 defineOptions({
@@ -46,7 +47,7 @@ const iconStyle = computed(() => {
     :aria-hidden="!description"
   >
     <image v-if="src" class="miuix-icon__image" :src="src" mode="aspectFit" :aria-hidden="true" />
-    <text v-else class="miuix-icon__glyph" :aria-hidden="true">{{ glyph }}</text>
+    <MiuixText v-else custom-class="miuix-icon__glyph" :aria-hidden="true" variant="inherit" :text="glyph" />
   </view>
 </template>
 

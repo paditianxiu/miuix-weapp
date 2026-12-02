@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, setPageLayout } from 'wevu'
+import MiuixText from '../../miuix/text/index.vue'
 
 definePageJson({
   navigationBarTitleText: '页面布局',
@@ -63,9 +64,7 @@ function clearLayout() {
       <view class="section__title">
         {{ item.title }}
       </view>
-      <text class="section__desc">
-        {{ item.desc }}
-      </text>
+      <MiuixText custom-class="section__desc" variant="inherit" :text="item.desc" />
     </view>
 
     <view class="section">

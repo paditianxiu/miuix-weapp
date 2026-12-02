@@ -1,0 +1,35 @@
+.miuix-top-app-bar {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.miuix-top-app-bar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.miuix-top-app-bar__row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  column-gap: var(--miuix-top-app-bar-title-gap, 12px);
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--miuix-top-app-bar-side-padding, 16px);
+}
+
+.miuix-top-app-bar__title {
+  min-width: 0;
+  text-align: center;
+}
+
+.miuix-top-app-bar__navigation,
+.miuix-top-app-bar__actions {
+  display: flex;
+  align-items: center;
+}
+
+.miuix-top-app-bar__actions {
+  justify-content: flex-end;
+}

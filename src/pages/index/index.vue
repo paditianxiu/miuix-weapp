@@ -7,6 +7,8 @@ const components = [
   { name: 'IconButton', description: '图标按钮与按压反馈', url: '/pages/icon-button/index' },
   { name: 'FloatingActionButton', description: '悬浮操作按钮与底部定位', url: '/pages/floating-action-button/index' },
   { name: 'FloatingToolbar', description: '悬浮工具栏与底部定位', url: '/pages/floating-toolbar/index' },
+  { name: 'TopAppBar', description: '可随滚动折叠的大标题栏', url: '/pages/top-app-bar/index' },
+  { name: 'SmallTopAppBar', description: '紧凑标题栏与导航操作', url: '/pages/small-top-app-bar/index' },
   { name: 'Card', description: '内容容器与卡片按压反馈', url: '/pages/card/index' },
   { name: 'Text', description: '文字样式、换行与省略', url: '/pages/text/index' },
   { name: 'SmallTitle', description: '设置与列表的分组小标题', url: '/pages/small-title/index' },

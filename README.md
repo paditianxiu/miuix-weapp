@@ -260,6 +260,45 @@ const notifications = ref(false)
 
 `enabled` 默认为 `true`。可以通过 `colors` 覆盖轨道和滑块颜色，例如 `{ checkedTrackColor: '#1b9a6e' }`。颜色键为 `checked`、`unchecked`、`disabledChecked` 或 `disabledUnchecked` 加上 `TrackColor` 或 `ThumbColor`。`change` 事件传出切换后的布尔值。
 
+## Checkbox
+
+`v-model` 接受 `false`、`true` 和 `'indeterminate'`，分别表示未选中、选中和半选。点击半选状态会选中。开启 `cycle-indeterminate` 后，点击会在未选中、半选、选中三态间循环。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import MiuixCheckbox from '@/miuix/checkbox/index.vue'
+
+const selected = ref<boolean | 'indeterminate'>('indeterminate')
+</script>
+
+<template>
+  <MiuixCheckbox v-model="selected" cycle-indeterminate content-description="全选" />
+</template>
+```
+
+`enabled` 控制交互，默认启用。`colors` 可覆盖圆形底色和标记颜色，`change` 事件传出新的状态。
+
+## RadioButton
+
+同一组 RadioButton 绑定同一个 `v-model`，各自使用不同的字符串或数字 `value`。带 `label` 时，整个选项行均可点击。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'wevu'
+import MiuixRadioButton from '@/miuix/radio-button/index.vue'
+
+const selected = ref<string | number>('a')
+</script>
+
+<template>
+  <MiuixRadioButton v-model="selected" value="a" label="Option A" />
+  <MiuixRadioButton v-model="selected" value="b" label="Option B" />
+</template>
+```
+
+`enabled` 默认为 `true`，`colors` 支持 `selectedColor` 和 `disabledSelectedColor`。`change` 事件在选中不同的选项时传出该项的 `value`。
+
 ## 使用方式
 
 ### 开发

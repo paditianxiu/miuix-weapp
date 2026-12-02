@@ -11,6 +11,8 @@ const components = [
   { name: 'BasicComponent', description: '设置列表项、操作插槽与按压反馈', url: '/pages/basic-component/index' },
   { name: 'TextField', description: '浮动标签、单行与多行输入', url: '/pages/text-field/index' },
   { name: 'Switch', description: '开关切换、滑动和禁用状态', url: '/pages/switch/index' },
+  { name: 'Checkbox', description: '选中、半选与禁用复选框', url: '/pages/checkbox/index' },
+  { name: 'RadioButton', description: '勾选样式与单选列表', url: '/pages/radio-button/index' },
 ]
 
 definePageJson({

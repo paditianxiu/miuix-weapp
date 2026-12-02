@@ -1,0 +1,47 @@
+.miuix-selection-mark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.miuix-selection-mark::before,
+.miuix-selection-mark::after {
+  position: absolute;
+  height: var(--miuix-mark-stroke);
+  margin-top: calc(var(--miuix-mark-stroke) / -2);
+  margin-left: calc(var(--miuix-mark-stroke) / -2);
+  content: '';
+  background-color: currentcolor;
+  border-radius: 999px;
+  transform-origin: calc(var(--miuix-mark-stroke) / 2) center;
+  transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.miuix-selection-mark::before {
+  top: var(--miuix-mark-start-y);
+  left: var(--miuix-mark-start-x);
+  width: calc(var(--miuix-mark-short) + var(--miuix-mark-stroke));
+  transform: rotate(45deg) scaleX(0);
+}
+
+.miuix-selection-mark::after {
+  top: var(--miuix-mark-corner-y);
+  left: var(--miuix-mark-corner-x);
+  width: calc(var(--miuix-mark-long) + var(--miuix-mark-stroke));
+  transform: rotate(-51deg) scaleX(0);
+}
+
+.miuix-selection-mark--visible {
+  opacity: 1;
+}
+
+.miuix-selection-mark--visible::before {
+  transform: rotate(45deg) scaleX(1);
+}
+
+.miuix-selection-mark--visible::after {
+  transform: rotate(-51deg) scaleX(1);
+  transition-delay: 55ms;
+}
